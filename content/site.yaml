@@ -20,10 +20,13 @@ sites:
     - name: Enerovix
       url: https://enerovix.xami-lab.org/
 
-# What search engines and link previews say about each page. A page left out here is described by the
-# lab's own words: the vision for Mission, the welcome for Join us, and the intro above for the rest.
+# What search engines and link previews say about each page. Search results show about 160 characters,
+# so a description is best kept under that. A page left out here is described by the lab's own words:
+# the vision for Mission, the welcome for Join us, and the home description for the rest.
 # Pages: home, mission, people, research, publications, join, acknowledgements.
-descriptions: {}
+descriptions:
+  # the lab's intro above with the lab's name in its short form, to fit in a search result
+  home: The XAMI Lab at QUT develops methods to make machine intelligence explainable, transparent, fair and understandable to human decision-makers.
 
 mission:
   vision: To support human-machine collaboration and co-evolution by making machine intelligence explainable, transparent, fair and understandable to human decision-makers.
