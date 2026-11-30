@@ -11,3 +11,25 @@
 # changed file always has a new address and the old one can be kept by the browser for a year without asking.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The text files for AI readers and search engines hold names with accents, so their encoding is stated.
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+/mission.md
+  Content-Type: text/markdown; charset=utf-8
+/people.md
+  Content-Type: text/markdown; charset=utf-8
+/research.md
+  Content-Type: text/markdown; charset=utf-8
+/publications.md
+  Content-Type: text/markdown; charset=utf-8
+/join.md
+  Content-Type: text/markdown; charset=utf-8
+/acknowledgements.md
+  Content-Type: text/markdown; charset=utf-8
+/privacy-policy.md
+  Content-Type: text/markdown; charset=utf-8

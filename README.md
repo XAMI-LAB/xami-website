@@ -206,7 +206,7 @@ Each theme is an entry in `content/themes.yaml`: its `title`, a short `summary` 
 
 Generated folders (`build/`, `.react-router/`, `node_modules/`) are not committed; never edit them.
 
-Besides the pages, the build writes `sitemap.xml`, `robots.txt`, `llms.txt` (a short guide for AI readers) and `llms-full.txt` (the whole site as one Markdown file) from the same content.
+Besides the pages, the build writes these from the same content: `sitemap.xml`, `robots.txt`, `site.webmanifest` (the site's name, icons and colours for home screens), and three things for AI readers: `llms.txt` (a short guide), each page again as plain Markdown at its address with `.md` added (for example `/people.md`), and `llms-full.txt` (the whole site as one Markdown file).
 
 ## Scripts
 

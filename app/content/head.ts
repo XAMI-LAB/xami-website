@@ -1,5 +1,5 @@
 // What goes in a page's <head>: its title, its description, its one true address, and what a shared link shows.
-import { SHARE_IMAGE, SITE_PAGES } from "./pages";
+import { LOCALE, SHARE_IMAGE, SITE_PAGES } from "./pages";
 
 /** What the root route hands every page about the site as a whole. */
 export type SiteHead = {
@@ -8,6 +8,8 @@ export type SiteHead = {
   url: string;
   /** each page's description, by path */
   descriptions: Record<string, string>;
+  /** what the shared picture shows, in words */
+  shareAlt: string;
 };
 
 type Matches = readonly ({ id: string; loaderData?: unknown } | undefined)[];
@@ -28,6 +30,7 @@ export function pageHead(path: string, matches: Matches, title?: string) {
     { name: "description", content: description },
     { tagName: "link", rel: "canonical", href: address },
     { property: "og:type", content: "website" },
+    { property: "og:locale", content: LOCALE },
     { property: "og:site_name", content: site.name },
     { property: "og:title", content: fullTitle },
     { property: "og:description", content: description },
@@ -35,8 +38,12 @@ export function pageHead(path: string, matches: Matches, title?: string) {
     { property: "og:image", content: site.url + SHARE_IMAGE },
     { property: "og:image:width", content: "1200" },
     { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: site.shareAlt },
     { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:image:alt", content: site.shareAlt },
   ];
+  // Tells AI readers where the same page is as plain Markdown.
+  if (page?.markdown) head.push({ tagName: "link", rel: "alternate", type: "text/markdown", href: `${address}.md` });
   if (path === "/") {
     // Tells search engines what kind of organisation this is and whom it belongs to.
     head.push({
