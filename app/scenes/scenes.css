@@ -48,9 +48,10 @@
   85% {
     opacity: 1;
   }
+  /* it comes to rest on the last row: the table's height less its bottom padding (6px) and the band (38px) */
   100% {
     opacity: 0;
-    top: calc(100% - 30px);
+    top: calc(100% - 44px);
   }
 }
 @keyframes scene-blink {
