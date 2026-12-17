@@ -3,7 +3,6 @@ import "~/styles/research.css";
 import { type CSSProperties, Fragment, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import type { Route } from "./+types/research";
-import { PageTitle } from "~/components/PageTitle";
 import { PersonPhoto } from "~/components/PersonPhoto";
 import { loadContent } from "~/content/load.server";
 import { displayName } from "~/content/model";
@@ -63,7 +62,7 @@ export default function Research({ loaderData }: Route.ComponentProps) {
 
   return (
     <main id="content" tabIndex={-1} className="p-research" ref={page}>
-      <PageTitle>Research themes</PageTitle>
+      <h1 className="vh">Research themes</h1>
       <nav className="subnav" aria-label="Research themes">
         <div className="wrap">
           <ol style={{ "--n": themes.length } as CSSProperties}>

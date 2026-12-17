@@ -3,7 +3,6 @@ import "~/styles/publications.css";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import type { Route } from "./+types/publications";
-import { PageTitle } from "~/components/PageTitle";
 import { loadContent } from "~/content/load.server";
 import type { Publication, PublicationKind } from "~/content/model";
 import { pageHead } from "~/content/head";
@@ -181,7 +180,7 @@ export default function Publications({ loaderData }: Route.ComponentProps) {
 
   return (
     <main id="content" tabIndex={-1} className="p-publications" ref={page}>
-      <PageTitle>Publications</PageTitle>
+      <h1 className="vh">Publications</h1>
       <div className="tools">
         <div className="wrap">
           <label className="search">
