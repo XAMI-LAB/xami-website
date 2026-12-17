@@ -70,9 +70,9 @@ export function HeroNetwork({
       const wrapWidth = Math.min(1240, w);
       const left = (w - wrapWidth) / 2 + 28;
       const right = left + wrapWidth - 56;
-      const x0 = left + (right - left) * 0.62;
+      const x0 = left + (right - left) * 0.7;
       const span = right - 250 - x0;
-      textEdge = left + (right - left) * 0.56;
+      textEdge = left + (right - left) * 0.64;
       const xs = [0.25, 0.85, 0.05, 0.65, 0.3];
       const ys = [0.2, 0.34, 0.5, 0.64, 0.8];
       themeNodes = labels.map((el, k) => {
