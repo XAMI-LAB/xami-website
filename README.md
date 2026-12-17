@@ -254,7 +254,8 @@ Build settings in the Cloudflare dashboard:
 | Build command                        | `pnpm build`                |
 | Deploy command                       | `pnpm dlx wrangler deploy`  |
 | Non-production branch deploy command | `pnpm dlx wrangler preview` |
-| Build variable                       | `PNPM_VERSION=12.29.0`      |
+
+Cloudflare takes the pnpm version from `packageManager` in `package.json`, so no build variable is needed.
 
 `wrangler preview` requires the `previews` block in `wrangler.jsonc` (it can stay empty).
 
