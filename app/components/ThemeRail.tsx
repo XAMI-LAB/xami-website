@@ -129,6 +129,10 @@ export function ThemeRail({
                     </Link>
                   ))}
                 </div>
+                {/* leads to this theme's chapter on the Research page */}
+                <Link className="more" to={`/research#${t.id}`}>
+                  Explore more
+                </Link>
               </div>
             ))}
           </div>
