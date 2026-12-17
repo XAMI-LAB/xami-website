@@ -120,29 +120,26 @@
     color: transparent;
   }
 
-  /* the opening: the vision is the page's statement */
+  /* the vision: a heading and a card, like the mission and the values below it */
   .mh {
-    padding: 72px 0 88px;
-    border-bottom: 1px solid rgba(17, 33, 43, 0.08);
-
-    h2 {
-      font: 700 15px var(--body);
-      letter-spacing: 0;
-      color: var(--muted);
-    }
-    .vision {
-      margin-top: 12px;
-      font: 900 clamp(32px, 4.2vw, 58px) / 1.1 var(--display);
-      letter-spacing: -0.03em;
-      max-width: 22ch;
-      text-wrap: balance;
-    }
+    padding: calc(var(--head) + 72px) 0 0;
+  }
+  .vcard {
+    margin-top: 40px;
+    padding: 56px;
+  }
+  /* the weight of the mission card titles, a little larger */
+  .vision {
+    font: 700 23px/1.4 var(--display);
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
   }
 
   /* the mission: three points, each with a small scene */
   .ms {
     padding: 96px 0 104px;
   }
+  .mh h2,
   .ms > .wrap > h2,
   .vs h2 {
     font-size: clamp(28px, 3vw, 40px);
@@ -430,6 +427,9 @@
     gap: 48px;
     align-items: center;
     padding: 56px;
+  }
+  .vcard,
+  .vals {
     border-radius: 28px;
     overflow: hidden;
     background:
@@ -505,6 +505,7 @@
     .vals ul {
       grid-template-columns: 1fr;
     }
+    .vcard,
     .vals {
       padding: 32px;
     }

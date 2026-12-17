@@ -3,7 +3,6 @@ import "~/styles/people.css";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router";
 import type { Route } from "./+types/people";
-import { PageTitle } from "~/components/PageTitle";
 import { PersonLinks } from "~/components/PersonLinks";
 import { PersonPhoto } from "~/components/PersonPhoto";
 import { loadContent } from "~/content/load.server";
@@ -80,7 +79,7 @@ export default function People({ loaderData }: Route.ComponentProps) {
   const anchored = new Set<string>();
   return (
     <main id="content" tabIndex={-1} className="p-people">
-      <PageTitle clear={0.4}>People</PageTitle>
+      <h1 className="vh">People</h1>
       {HEADINGS.map(([group, heading]) => (
         <section key={group}>
           <div className="wrap reg">

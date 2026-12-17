@@ -1,5 +1,8 @@
 /* Everyone in the lab, as one list per group: the group name on the left, its people on the right. */
 .p-people {
+  /* the page opens on its first group, clear of the fixed menu */
+  padding-top: var(--head);
+
   .ph {
     flex: none;
     border-radius: 50%;
