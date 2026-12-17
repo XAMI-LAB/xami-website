@@ -1,20 +1,4 @@
 /* The home page: the opening screen, the research themes, publications, people, join us. */
-@keyframes home-rail-signal {
-  from {
-    left: 7px;
-    opacity: 0;
-  }
-  8% {
-    opacity: 0.8;
-  }
-  92% {
-    opacity: 0.8;
-  }
-  to {
-    left: calc(80% + 18px);
-    opacity: 0;
-  }
-}
 @keyframes home-rail-progress {
   to {
     width: 100%;
@@ -137,20 +121,6 @@
       height: 1.2px;
       background: rgba(10, 107, 124, 0.3);
     }
-    .rail .sig {
-      position: absolute;
-      top: 4.5px;
-      left: 7px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #0a6b7c;
-      animation: home-rail-signal 7s linear infinite;
-
-      @media (prefers-reduced-motion: reduce) {
-        display: none;
-      }
-    }
     .rail button {
       all: unset;
       box-sizing: border-box;
@@ -271,9 +241,24 @@
       color: #3b4b56;
       font-size: 16.5px;
     }
-    .read .more {
+    /* a button, set apart from the people above it */
+    .read .go {
       display: inline-block;
-      margin-top: 10px;
+      margin-top: 26px;
+      font: 700 15px var(--display);
+      color: #fff;
+      background: #0a6b7c;
+      padding: 11px 20px;
+      border-radius: 11px;
+      text-decoration: none;
+      box-shadow: 0 10px 20px -12px rgba(10, 107, 124, 0.8);
+      transition:
+        translate 0.2s,
+        box-shadow 0.2s;
+    }
+    .read .go:hover {
+      translate: 0 -2px;
+      box-shadow: 0 14px 24px -12px rgba(10, 107, 124, 0.9);
     }
     .ppl {
       display: flex;
@@ -591,10 +576,7 @@
       right: calc(28px + (100% - 56px) / 10);
       top: 27.4px;
     }
-    .rt .rail .sig {
-      display: none;
-    }
-    .rt .rail li:not(.sig) {
+    .rt .rail li {
       counter-increment: theme;
     }
     .rt .rail button {
