@@ -36,11 +36,11 @@
   "engines": {
     "node": ">=22.22.1"
   },
-  "packageManager": "pnpm@12.6.0",
+  "packageManager": "pnpm@12.29.0",
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "^12.6.0",
+      "version": "12.29.0",
       "onFail": "download"
     }
   }

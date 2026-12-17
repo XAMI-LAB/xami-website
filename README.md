@@ -12,7 +12,7 @@ You need three tools, installed once per machine.
 | ------- | ---------------- | -------------------------------------- |
 | Git     | any recent       | Clone the repository and commit        |
 | Node.js | 22.22.1 or newer | Runs the build tools (24 LTS works)    |
-| pnpm    | 12.6.0 (pinned)  | Package manager used for every command |
+| pnpm    | 12.29.0 (pinned) | Package manager used for every command |
 
 Do not use Corepack to provide pnpm; install pnpm directly as shown below.
 
@@ -42,13 +42,13 @@ xcode-select --install
 
 # Node.js via nvm (skip if node -v is v22.22.1 or newer)
 touch ~/.zshrc   # nvm's installer writes its setup here; the file may not exist on a new Mac
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.8/install.sh | bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
 # Close and reopen the terminal, then:
 nvm install 24
 nvm alias default 24
 
 # pnpm 12 (skip if pnpm -v is 12.x)
-curl -fsSL https://get.pnpm.io/install.sh | env PNPM_VERSION=12.6.0 sh -
+curl -fsSL https://get.pnpm.io/install.sh | env PNPM_VERSION=12.29.0 sh -
 ```
 
 #### Linux
@@ -59,13 +59,13 @@ sudo apt install git        # Debian / Ubuntu
 sudo dnf install git        # Fedora
 
 # Node.js via nvm (skip if node -v is v22.22.1 or newer)
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.8/install.sh | bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
 # Close and reopen the terminal (or run: source ~/.bashrc), then:
 nvm install 24
 nvm alias default 24
 
 # pnpm 12 (skip if pnpm -v is 12.x)
-curl -fsSL https://get.pnpm.io/install.sh | env PNPM_VERSION=12.6.0 sh -
+curl -fsSL https://get.pnpm.io/install.sh | env PNPM_VERSION=12.29.0 sh -
 ```
 
 #### Windows (PowerShell)
@@ -254,7 +254,7 @@ Build settings in the Cloudflare dashboard:
 | Build command                        | `pnpm build`                |
 | Deploy command                       | `pnpm dlx wrangler deploy`  |
 | Non-production branch deploy command | `pnpm dlx wrangler preview` |
-| Build variable                       | `PNPM_VERSION=12.6.0`       |
+| Build variable                       | `PNPM_VERSION=12.29.0`      |
 
 `wrangler preview` requires the `previews` block in `wrangler.jsonc` (it can stay empty).
 
