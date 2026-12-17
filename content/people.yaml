@@ -227,6 +227,17 @@
   links:
     linkedin: https://www.linkedin.com/in/bemali-wickramanayake-b2627261
 
+- id: xin-su
+  name: "Xin Su"
+  groups: [collaborator]
+  position: "Advanced Analytics Specialist"
+  affiliations:
+    - "Virgin Australia"
+  photo: xin-su.jpg
+  links:
+    email: xinsu869@gmail.com
+    linkedin: https://www.linkedin.com/in/xin-su-117170302/
+
 - id: alistair-barros
   name: "Alistair Barros"
   title: Prof.
@@ -300,9 +311,9 @@
   name: "Alexander Stevens"
   title: Dr.
   groups: [collaborator]
-  position: "Machine Learning Engineer"
+  position: "Applied AI Engineer"
   affiliations:
-    - "ML6"
+    - "Mistral AI"
   photo: alexander-stevens.jpg
   links:
     email: alexander.stevens@telenet.be
