@@ -108,9 +108,7 @@ main:focus {
   right: 0;
   height: var(--head);
   z-index: 50;
-  background: rgba(246, 248, 249, 0.82);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  background: rgb(246, 248, 249);
   border-bottom: 1px solid rgba(17, 33, 43, 0.12);
 }
 .head .wrap {
@@ -399,6 +397,15 @@ a.out::after {
 }
 
 /* page title band, with the network from the home page kept faint behind it */
+/* a page name for screen readers on pages that open without a title band */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .page-head {
   position: relative;
   overflow: hidden;

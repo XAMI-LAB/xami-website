@@ -82,7 +82,6 @@ export function ThemeRail({
           style={{ "--n": themes.length } as React.CSSProperties}
           onKeyDown={onKeyDown}
         >
-          <li className="sig" role="presentation" aria-hidden="true" />
           {themes.map((t, index) => (
             <li key={t.id} role="presentation">
               <button
@@ -129,6 +128,10 @@ export function ThemeRail({
                     </Link>
                   ))}
                 </div>
+                {/* leads to this theme's chapter on the Research page */}
+                <Link className="go" to={`/research#${t.id}`}>
+                  Explore more
+                </Link>
               </div>
             ))}
           </div>

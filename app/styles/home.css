@@ -1,20 +1,4 @@
 /* The home page: the opening screen, the research themes, publications, people, join us. */
-@keyframes home-rail-signal {
-  from {
-    left: 7px;
-    opacity: 0;
-  }
-  8% {
-    opacity: 0.8;
-  }
-  92% {
-    opacity: 0.8;
-  }
-  to {
-    left: calc(80% + 18px);
-    opacity: 0;
-  }
-}
 @keyframes home-rail-progress {
   to {
     width: 100%;
@@ -60,11 +44,20 @@
       margin-bottom: 34px;
     }
     h1 {
-      font-size: clamp(38px, 6vw, 78px);
+      font-size: clamp(38px, 5vw, 70px);
       font-weight: 900;
-      max-width: 15ch;
       letter-spacing: -0.03em;
       line-height: 1.02;
+    }
+    /*
+     * The coloured phrase takes the second line, so the title is two lines on a wide screen. It is only as wide
+     * as its words, so the whole gradient shows, and its box reaches below the line so the tails of g are coloured.
+     */
+    h1 .grad {
+      display: block;
+      width: fit-content;
+      padding-bottom: 0.12em;
+      margin-bottom: -0.12em;
     }
     .lead {
       font-size: clamp(17px, 1.6vw, 20.5px);
@@ -136,20 +129,6 @@
       top: 7px;
       height: 1.2px;
       background: rgba(10, 107, 124, 0.3);
-    }
-    .rail .sig {
-      position: absolute;
-      top: 4.5px;
-      left: 7px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #0a6b7c;
-      animation: home-rail-signal 7s linear infinite;
-
-      @media (prefers-reduced-motion: reduce) {
-        display: none;
-      }
     }
     .rail button {
       all: unset;
@@ -270,6 +249,25 @@
       margin-top: 14px;
       color: #3b4b56;
       font-size: 16.5px;
+    }
+    /* a button, set apart from the people above it */
+    .read .go {
+      display: inline-block;
+      margin-top: 26px;
+      font: 700 15px var(--display);
+      color: #fff;
+      background: #0a6b7c;
+      padding: 11px 20px;
+      border-radius: 11px;
+      text-decoration: none;
+      box-shadow: 0 10px 20px -12px rgba(10, 107, 124, 0.8);
+      transition:
+        translate 0.2s,
+        box-shadow 0.2s;
+    }
+    .read .go:hover {
+      translate: 0 -2px;
+      box-shadow: 0 14px 24px -12px rgba(10, 107, 124, 0.9);
     }
     .ppl {
       display: flex;
@@ -587,10 +585,7 @@
       right: calc(28px + (100% - 56px) / 10);
       top: 27.4px;
     }
-    .rt .rail .sig {
-      display: none;
-    }
-    .rt .rail li:not(.sig) {
+    .rt .rail li {
       counter-increment: theme;
     }
     .rt .rail button {

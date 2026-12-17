@@ -5,7 +5,6 @@ import { Link } from "react-router";
 import type { Route } from "./+types/join";
 import { Highlighted } from "~/components/Highlighted";
 import { JOIN_SCENES } from "~/components/JoinScenes";
-import { PageTitle } from "~/components/PageTitle";
 import { PersonPhoto } from "~/components/PersonPhoto";
 import { loadContent } from "~/content/load.server";
 import { displayName } from "~/content/model";
@@ -113,7 +112,7 @@ export default function Join({ loaderData }: Route.ComponentProps) {
 
   return (
     <main id="content" tabIndex={-1} className="p-join">
-      <PageTitle>Join us</PageTitle>
+      <h1 className="vh">Join us</h1>
       <section className="mh">
         <div className="wrap">
           <p className="vision">
@@ -122,9 +121,8 @@ export default function Join({ loaderData }: Route.ComponentProps) {
         </div>
       </section>
 
-      <section className="sec ways" aria-labelledby="ways-h">
+      <section className="sec ways" aria-label="Ways to join">
         <div className="wrap">
-          <h2 id="ways-h">Ways to join</h2>
           <ol className="trio">
             {paths.map((path) => {
               const Scene = JOIN_SCENES[path.scene];
@@ -137,7 +135,7 @@ export default function Join({ loaderData }: Route.ComponentProps) {
                     <div className="txt">
                       <h3>{path.title}</h3>
                       <p>{path.summary}</p>
-                      <span className="go">How it works</span>
+                      <span className="go">How to join</span>
                     </div>
                   </a>
                 </li>

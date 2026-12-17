@@ -118,7 +118,7 @@ join:
         - How the visit would be funded
       subject: Research visit enquiry
     - id: partners
-      title: Industry and clinical partners
+      title: Industry partners
       scene: joint-project
       summary: Joint projects across the lab's research themes.
       intro:

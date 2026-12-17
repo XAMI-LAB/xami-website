@@ -76,6 +76,9 @@
 }
 
 .p-join {
+  /* the page opens on its welcome, clear of the fixed menu */
+  padding-top: var(--head);
+
   .grad {
     background: linear-gradient(95deg, #1767c2 0%, #0b7c95 52%, #0a8466 100%);
     -webkit-background-clip: text;
@@ -83,17 +86,14 @@
     color: transparent;
   }
 
-  /* the opening: who the lab welcomes */
+  /* the opening: who the lab welcomes, straight above the cards for the three ways */
   .mh {
-    padding: 72px 0 88px;
-    border-bottom: 1px solid rgba(17, 33, 43, 0.08);
-
-    .vision {
-      font: 900 clamp(30px, 3.9vw, 54px) / 1.12 var(--display);
-      letter-spacing: -0.03em;
-      max-width: 24ch;
-      text-wrap: balance;
-    }
+    padding: 72px 0 0;
+  }
+  .vision {
+    font: 700 23px/1.4 var(--display);
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
   }
   .sec {
     padding: 96px 0;
@@ -101,6 +101,9 @@
   }
   .sec:last-of-type {
     border-bottom: 0;
+  }
+  .sec.ways {
+    padding-top: 0;
   }
   .sec h2 {
     font-size: clamp(28px, 3vw, 40px);

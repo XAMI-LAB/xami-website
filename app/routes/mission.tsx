@@ -2,7 +2,6 @@ import "~/styles/mission.css";
 
 import type { Route } from "./+types/mission";
 import { MISSION_SCENES } from "~/components/MissionScenes";
-import { PageTitle } from "~/components/PageTitle";
 import { loadContent } from "~/content/load.server";
 import { pageHead } from "~/content/head";
 
@@ -18,15 +17,18 @@ export default function Mission({ loaderData }: Route.ComponentProps) {
   const highlightAt = vision.indexOf(visionHighlight);
   return (
     <main id="content" tabIndex={-1} className="p-mission">
-      <PageTitle>Mission</PageTitle>
       <section className="mh">
         <div className="wrap">
+          {/* the page still has its name for screen readers, without a title band */}
+          <h1 className="vh">Mission</h1>
           <h2>Our Vision</h2>
-          <p className="vision">
-            {vision.slice(0, highlightAt)}
-            <span className="grad">{visionHighlight}</span>
-            {vision.slice(highlightAt + visionHighlight.length)}
-          </p>
+          <div className="vcard">
+            <p className="vision">
+              {vision.slice(0, highlightAt)}
+              <span className="grad">{visionHighlight}</span>
+              {vision.slice(highlightAt + visionHighlight.length)}
+            </p>
+          </div>
         </div>
       </section>
 

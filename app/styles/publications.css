@@ -1,4 +1,7 @@
 .p-publications {
+  /* the page opens on its bar of controls, clear of the fixed menu */
+  padding-top: var(--head);
+
   /* search, kind and year stay in reach under the menu */
   .tools {
     position: sticky;
