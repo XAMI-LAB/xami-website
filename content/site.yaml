@@ -122,7 +122,7 @@ join:
       scene: joint-project
       summary: Joint projects across the lab's research themes.
       intro:
-        - We are happy to talk with industry and clinical partners at any stage, from a first question to a joint project.
+        - We are happy to talk with industry partners at any stage, from a first question to a joint project.
       steps:
         - title: Find the closest research theme
           text: The lab's themes show the kinds of problem we work on.
