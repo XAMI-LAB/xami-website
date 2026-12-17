@@ -232,11 +232,10 @@ pnpm check
 ## Git Workflow
 
 - `master` is production: every push to it deploys the live site.
-- Everyone works on the shared `preview` branch; there are no personal branches. Each push to it rebuilds [preview.preview.xami-lab.org](https://preview.preview.xami-lab.org).
-- `preview` goes into `master` through a pull request once the preview site has been checked.
+- Work on `preview`; each push rebuilds [preview.preview.xami-lab.org](https://preview.preview.xami-lab.org). Merge it into `master` when it looks right.
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/), for example `feat: add a page` or `fix(people): correct photo link`.
 
-[AGENTS.md](AGENTS.md) has the full rules for working together, checking a change and Cloudflare.
+[AGENTS.md](AGENTS.md) has short notes on deploying, the code and the design.
 
 ## Deployment
 
@@ -265,7 +264,7 @@ To deploy by hand, run `pnpm dlx wrangler login` once, then `pnpm run deploy`.
 
 ## Notes for AI Coding Agents
 
-Rules for coding agents, and for anyone working alongside others, are in [AGENTS.md](AGENTS.md). Claude Code reads them through `CLAUDE.md`.
+Notes for coding agents are in [AGENTS.md](AGENTS.md). Claude Code reads them through `CLAUDE.md`.
 
 ## Troubleshooting
 
