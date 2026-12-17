@@ -145,7 +145,7 @@ Add an entry to `content/people.yaml`. People appear in the order they are writt
 
 - Alumni also take `graduated`, with a `degree` (for example `PhD`) and a `year`. They are listed newest first.
 - Lab people are shown darker in author lists. Papers are matched by the name without the part in brackets; add `aliases` (a list of other spellings) when a paper spells the name differently.
-- Photos work best square and around 600 pixels wide.
+- Photos are JPEG files cropped around the face, at most 320 pixels on the shorter side.
 
 ### Add a publication
 
@@ -232,18 +232,20 @@ pnpm check
 ## Git Workflow
 
 - `master` is production: every push to it deploys the live site.
-- `preview` deploys to preview.xami-lab.org for review before merging into `master`.
-- Work on a branch and open a pull request into `master`.
+- Everyone works on the shared `preview` branch; there are no personal branches. Each push to it rebuilds [preview.preview.xami-lab.org](https://preview.preview.xami-lab.org).
+- `preview` goes into `master` through a pull request once the preview site has been checked.
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/), for example `feat: add a page` or `fix(people): correct photo link`.
+
+[AGENTS.md](AGENTS.md) has the full rules for working together, checking a change and Cloudflare.
 
 ## Deployment
 
 Cloudflare Workers Builds deploys one Worker, `xami-website`, from this repository. It serves the static `build/client/` folder as configured in `wrangler.jsonc`.
 
-| Branch    | Deployed as                                 | Address                                              |
-| --------- | ------------------------------------------- | ---------------------------------------------------- |
-| `master`  | Production                                  | [www.xami-lab.org](https://www.xami-lab.org)         |
-| `preview` | A Cloudflare Preview named after the branch | [preview.xami-lab.org](https://preview.xami-lab.org) |
+| Branch    | Deployed as                                 | Address                                                              |
+| --------- | ------------------------------------------- | -------------------------------------------------------------------- |
+| `master`  | Production                                  | [www.xami-lab.org](https://www.xami-lab.org)                         |
+| `preview` | A Cloudflare Preview named after the branch | [preview.preview.xami-lab.org](https://preview.preview.xami-lab.org) |
 
 Build settings in the Cloudflare dashboard:
 
@@ -263,17 +265,7 @@ To deploy by hand, run `pnpm dlx wrangler login` once, then `pnpm run deploy`.
 
 ## Notes for AI Coding Agents
 
-These apply to human contributors too, but they are the mistakes agents make most often here.
-
-- Use `pnpm` only. `npm` and `npx` fail because `package.json` pins pnpm through `devEngines`.
-- Run pnpm from the repository root. The repo has its own `pnpm-workspace.yaml`, which keeps pnpm from treating a parent folder as the project.
-- New package versions must be at least 3 days old (`minimumReleaseAge` in `pnpm-workspace.yaml`). Do not bypass it; an urgent security fix gets a one-off entry under `minimumReleaseAgeExclude`.
-- Only packages whose code reaches visitors go in `dependencies`; build tools go in `devDependencies`. The Third-party licences page is generated from `dependencies`.
-- Content belongs in `content/`, never hard-coded in components. If a page needs something the content files lack, add a field to the file and to `app/content/schema.ts`.
-- `app/content/*.server.ts` runs only while the site is built. Pages import types and helpers from `app/content/model.ts`, never from `schema.ts`, so the checking code is not sent to visitors.
-- Each page's styles are nested under one class on its `<main>` (for example `.p-people`), because visitors move between pages without a reload.
-- Keep page addresses stable. A new page goes in both `app/routes.ts` and `app/content/pages.ts`; a removed or renamed one needs a line in `public/_redirects`.
-- Verify with `pnpm check`. Do not edit generated folders (`build/`, `.react-router/`, `node_modules/`).
+Rules for coding agents, and for anyone working alongside others, are in [AGENTS.md](AGENTS.md). Claude Code reads them through `CLAUDE.md`.
 
 ## Troubleshooting
 
